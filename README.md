@@ -1,0 +1,30 @@
+# Local Meenu source
+
+A standalone, offline checkout for two small prototypes: an evidence-aware Markdown check-in and a simulated goal supervisor. Neither reads actual project notes, contacts a model, or controls desktop tools or live threads.
+
+## Start here
+
+Python 3.9+ with the standard library is sufficient. From the root of this checkout:
+
+```sh
+python3 -B checkin.py fixtures/example
+python3 -B -m unittest test_checkin
+python3 -B goal_state.py
+python3 -B goal_scheduler.py
+python3 -B supervisor.py --demo
+python3 -B supervisor.py --poll-demo
+python3 -B supervisor.py --crash-demo
+```
+
+- `checkin.py` reads Markdown only inside a fixture case directory. It distinguishes a stated completion from a referenced synthetic PASS and reports date conflicts. It writes only to stdout/stderr and has no network/model adapter in this checkout.
+- `goal_state.py` is an evidence decision matrix: a turn ending is not the goal being verified. An explicit pause, unresolved approval or missing foreground handoff can block simulated recovery.
+- `supervisor.py` contains the mock source and SQLite one-shot recovery proof. `goal_scheduler.py` replays the matrix through that mock source. The CLI proofs use disposable temporary state and never send a live dispatch.
+- `fixtures/example/notes.md` is a newly written fictional greenhouse example. No personal project notes, prompts, datasets, model weights or existing results were copied.
+
+## Actual proof
+
+The checkout's offline commands were exercised locally. They demonstrate synthetic evidence handling, gating, duplicate suppression and readback behavior in fixtures. They do not demonstrate real thread polling, live resumption, a scheduler integration or model quality.
+
+## Next real test
+
+First run a fresh synthetic replay with conflicting status, an explicit pause and a late handoff. If a later authorized live trial is needed, start with read-only observations of one designated disposable task, with all recovery writes disabled. Confirm exactly which observations map to each mock field before proposing any live action. Keep runtime state, notes and credentials outside Git. No publication or license grant is implied.

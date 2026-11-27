@@ -1,0 +1,12 @@
+# Deny unexpected paths, including notes, datasets, state, weights and credentials.
+*
+!/.gitignore
+!/README.md
+!/checkin.py
+!/test_checkin.py
+!/supervisor.py
+!/goal_state.py
+!/goal_scheduler.py
+!/fixtures/
+!/fixtures/example/
+!/fixtures/example/notes.md
