@@ -27,4 +27,4 @@ The checkout's offline commands were exercised locally. They demonstrate synthet
 
 ## Next real test
 
-First run a fresh synthetic replay with conflicting status, an explicit pause and a late handoff. If a later authorized live trial is needed, start with read-only observations of one designated disposable task, with all recovery writes disabled. Confirm exactly which observations map to each mock field before proposing any live action. Keep runtime state, notes and credentials outside Git. No publication or license grant is implied.
+First run a fresh synthetic replay with conflicting status, an explicit pause and a late handoff. If a later authorized live trial is needed, start with read-only observations of one designated disposable task, with all recovery writes disabled. Confirm exactly which observations map to each mock field before proposing any live action. Keep runtime state, notes and credentials outside Git. This repository contains the offline demonstration. No additional license grant is implied.
