@@ -4,9 +4,11 @@ A standalone, offline checkout for two small prototypes: an evidence-aware Markd
 
 ## Start here
 
-Python 3.9+ with the standard library is sufficient. From the root of this checkout:
+Python 3.9+ with the standard library is sufficient. Clone the public source, then run from its root:
 
 ```sh
+git clone https://github.com/fruscai/local-meenu-source.git
+cd local-meenu-source
 python3 -B checkin.py fixtures/example
 python3 -B -m unittest test_checkin
 python3 -B goal_state.py
@@ -20,6 +22,12 @@ python3 -B supervisor.py --crash-demo
 - `goal_state.py` is an evidence decision matrix: a turn ending is not the goal being verified. An explicit pause, unresolved approval or missing foreground handoff can block simulated recovery.
 - `supervisor.py` contains the mock source and SQLite one-shot recovery proof. `goal_scheduler.py` replays the matrix through that mock source. The CLI proofs use disposable temporary state and never send a live dispatch.
 - `fixtures/example/notes.md` is a newly written fictional greenhouse example. No personal project notes, prompts, datasets, model weights or existing results were copied.
+
+## Design and limits
+
+`checkin.py` accepts only a non-symlink case directory inside its own `fixtures/` directory. It refuses the fixture root itself and hidden cases. It produces a check-in without modifying the case. Do not point it at your real project notes.
+
+`goal_state.py` decides the state from explicit evidence fields. `goal_scheduler.py` uses that decision matrix with the mock source in `supervisor.py`; the mock supervisor uses disposable SQLite state and has no production dispatch adapter. A finished turn alone does not prove a completed goal.
 
 ## Actual proof
 
